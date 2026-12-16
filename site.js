@@ -98,12 +98,13 @@
       });
     }
     if (copy) {
+      var copyLabel = copy.dataset.copyLabel || "直播源地址";
       copy.addEventListener("click", function () {
+        function promptCopy() { window.prompt("请复制" + copyLabel, sourceURL); }
+        if (!navigator.clipboard) return promptCopy();
         navigator.clipboard.writeText(sourceURL).then(function () {
-          showToast("直播源地址已复制");
-        }).catch(function () {
-          window.prompt("请复制直播源地址", sourceURL);
-        });
+          showToast(copyLabel + "已复制");
+        }).catch(promptCopy);
       });
     }
   });

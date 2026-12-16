@@ -160,6 +160,8 @@ footer a { text-decoration: none; }
 .portal-art { position: relative; min-height: 260px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px; overflow: hidden; text-align: center; }
 .portal-cover { min-height: 0; padding: 0; aspect-ratio: 1 / .76; background: #eaf5ff; }
 .portal-cover img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center 42%; }
+.portal-cover.tvbox-cover img { object-fit: contain; object-position: center; }
+.portal-art.tvbox-cover::after { content: none; }
 .portal-cover::after { height: 24%; }
 .portal-art::after { position: absolute; inset: auto 0 0; height: 48%; background: linear-gradient(transparent, #11141c); content: ""; }
 .art-primary { background: radial-gradient(circle at 50% 38%, #dceeff 0, #72beff 32%, #3277df 62%, #101a31 100%); }
